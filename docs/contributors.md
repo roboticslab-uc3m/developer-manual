@@ -18,7 +18,7 @@ This is a list of people who contributed to the roboticslab-uc3m software ecosys
 - Andrea Gil Ruiz (andreagil)
 - Angel Gilabert (angelGilabert)
 - Angordil
-- Antonio Balboa (abp190904-star)
+- Antonio Balboa (abp190904)
 - Aroa (Aroa4)
 - avegasanchez
 - Bartek Łukawski (PeterBowman)
@@ -39,7 +39,7 @@ This is a list of people who contributed to the roboticslab-uc3m software ecosys
 - Elisabeth Menendez (elisabeth-ms)
 - Erik (err8029)
 - Francisco Blanco (FranBesq)
-- FranJNaranjo
+- Francisco J Naranjo-Campos (FranJNaranjo)
 - gavs1992
 - Gerson Martin Lipa Noriega (Gerson-Martin)
 - ggconde
@@ -54,7 +54,7 @@ This is a list of people who contributed to the roboticslab-uc3m software ecosys
 - jlpesoto
 - Jonatan Gines Clavero (jginesclavero)
 - Jorge-CM
-- josematocremaa
+- José Manuel Merlo Sánchez (josematocremaa)
 - Juan G. Victores (jgvictores)
 - Juan Lorente (j-lorente)
 - Juan Miguel Garcia Haro (jmgarciah)
@@ -68,8 +68,10 @@ This is a list of people who contributed to the roboticslab-uc3m software ecosys
 - Mercedes Rebollo (mercerebo1)
 - mgd96
 - Miguel Serna (serna92)
+- MiguelAM-UC3M
 - Morante (smorante)
 - munozyanez
+- Natalia Mellizo Kroll (nataliamkroll)
 - npuente
 - Olaya Álvarez Tuñón (olayasturias)
 - oXygenB
@@ -88,3 +90,4 @@ This is a list of people who contributed to the roboticslab-uc3m software ecosys
 - Víctor Pozo Pérez
 - www-data
 - YEPEZ25
+- Álvaro Villoslada (Alvipe)
