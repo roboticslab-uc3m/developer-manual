@@ -18,7 +18,7 @@ with open(ALIASES_FILE, 'r', encoding='utf-8') as f:
 # * repository permissions: metadata (read-only)
 # * organization permissions: members (read-only)
 # also make sure to check the 'All repositories' checkbox
-auth = Auth.Token(os.environ.get('GITHUB_PAT_AUTH'))
+auth = Auth.Token(os.environ.get('GITHUB_PAT_AUTH', ''))
 
 g = Github(auth=auth)
 org = g.get_organization(ORG_NAME)
@@ -33,7 +33,7 @@ registered = {}
 temp = {}
 
 for count, repo in enumerate(repos, start=1):
-    for contributor in repo.get_contributors(anon=True):
+    for contributor in repo.get_contributors(anon='true'):
         if contributor.type == 'Bot':
             continue
 
@@ -47,7 +47,7 @@ for count, repo in enumerate(repos, start=1):
 temp = {k: v for k, v in temp.items() if k not in registered.values()} # ignore known GitHub nicknames
 temp.update(registered) # overlapping items are overwritten by registered_users
 
-sorted = dict(sorted(temp.items(), key=lambda i: i[0].casefold())) # ignore case
+sorted_contributors = dict(sorted(temp.items(), key=lambda i: i[0].casefold())) # ignore case
 
 with open(OUT_FILE, 'w', encoding='utf-8') as f:
     f.write(textwrap.dedent(f"""\
@@ -57,7 +57,7 @@ with open(OUT_FILE, 'w', encoding='utf-8') as f:
 
         """))
 
-    for proper_name, github_name in sorted.items():
+    for proper_name, github_name in sorted_contributors.items():
         if github_name is not None and github_name != proper_name:
             f.write(f'- {proper_name} ({github_name})\n')
         else:
