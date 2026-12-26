@@ -27,10 +27,11 @@ print(f'public repositories: {org.public_repos}')
 print(f'private repositories: {org.total_private_repos}')
 
 repos = [repo for repo in org.get_repos() if not repo.fork and '3rd-party' not in repo.topics]
-print(f'retrieved {len(repos)} target repositories')
+print(f'retrieved {len(repos)} target repositories (excluding forks and 3rd-party)')
 
-registered = {}
+registered_users = {}
 temp = {}
+all_logins = set()
 
 for count, repo in enumerate(repos, start=1):
     for contributor in repo.get_contributors(anon='true'):
@@ -38,16 +39,17 @@ for count, repo in enumerate(repos, start=1):
             continue
 
         try:
-            registered[contributor.name or contributor.login] = contributor.login
+            registered_users[contributor.name or contributor.login] = contributor.login
+            all_logins.add(contributor.login)
         except IncompletableObject as e:
             temp[aliases.get(contributor.name, contributor.name)] = None # anons
 
     print(f'({count}/{len(repos)}) {repo.name}')
 
-temp = {k: v for k, v in temp.items() if k not in registered.values()} # ignore known GitHub nicknames
-temp.update(registered) # overlapping items are overwritten by registered_users
+temp = {k: v for k, v in temp.items() if k not in registered_users.values()} # ignore known GitHub nicknames
+temp.update(registered_users) # overlapping items are overwritten by registered_users
 
-sorted_contributors = dict(sorted(temp.items(), key=lambda i: i[0].casefold())) # ignore case
+sorted_users = dict(sorted(temp.items(), key=lambda i: i[0].casefold())) # ignore case
 
 with open(OUT_FILE, 'w', encoding='utf-8') as f:
     f.write(textwrap.dedent(f"""\
@@ -57,8 +59,14 @@ with open(OUT_FILE, 'w', encoding='utf-8') as f:
 
         """))
 
-    for proper_name, github_name in sorted_contributors.items():
-        if github_name is not None and github_name != proper_name:
-            f.write(f'- {proper_name} ({github_name})\n')
+    for commit_name, github_nick in sorted_users.items():
+        if github_nick is None:
+            f.write(f'- {commit_name}\n')
+            continue
+
+        github_link = f'[{github_nick}](https://github.com/{github_nick})'
+
+        if github_nick == commit_name:
+            f.write(f'- {github_link}\n')
         else:
-            f.write(f'- {proper_name}\n')
+            f.write(f'- {commit_name} ({github_link})\n')
